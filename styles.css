@@ -1,0 +1,48 @@
+
+body {
+  margin:0;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+#bg {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+.toolbar {
+  display:flex;
+  gap:8px;
+  padding:10px;
+  background:rgba(10,15,25,0.4);
+  backdrop-filter:blur(8px);
+}
+.toolbar button, .toolbar select, .toolbar input {
+  background:#131c26;
+  color:#b4d4e0;
+  border:1px solid #2a3a48;
+  border-radius:6px;
+  padding:6px 10px;
+}
+#editor {
+  margin:20px;
+  padding:20px;
+  min-height:70vh;
+  background:rgba(15,20,30,0.40);
+  border:1px solid #243543;
+  border-radius:10px;
+  color:#e4f3ff;
+  backdrop-filter:blur(6px);
+}
+.results-panel {
+  margin:20px;
+  padding:10px;
+  background:rgba(15,20,30,0.40);
+  border:1px solid #243543;
+  border-radius:10px;
+  color:#b4d4e0;
+}
+span.error {
+  background:#553333;
+  border-bottom:2px solid #ff7777;
+  padding:2px;
+}

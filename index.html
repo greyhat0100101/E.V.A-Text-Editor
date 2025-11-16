@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Neutral Ultra Editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.3.2/docx.umd.js"></script>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="toolbar">
+    <button onclick="execCmd('bold')"><b>B</b></button>
+    <button onclick="execCmd('italic')"><i>I</i></button>
+    <button onclick="execCmd('underline')"><u>U</u></button>
+    <select onchange="execCmdValue('formatBlock', this.value)">
+        <option value="">Estilos</option>
+        <option value="h1">Título 1</option>
+        <option value="h2">Título 2</option>
+        <option value="h3">Título 3</option>
+        <option value="p">Párrafo</option>
+    </select>
+    <button onclick="execCmd('insertUnorderedList')">• Lista</button>
+    <button onclick="execCmd('insertOrderedList')">1. Lista</button>
+    <button onclick="execCmd('justifyLeft')">⭰</button>
+    <button onclick="execCmd('justifyCenter')">⭲</button>
+    <button onclick="execCmd('justifyRight')">⭱</button>
+    <input type="color" onchange="execCmdValue('foreColor', this.value)">
+    <button onclick="insertImage()">🖼</button>
+    <button onclick="saveDoc()">💾</button>
+    <button onclick="loadDoc()">📂</button>
+    <button onclick="checkSpelling()">📝 Revisar</button>
+    <button onclick="autoReplace()">⚡ Auto</button>
+    <button onclick="exportPDF()">📄 PDF</button>
+    <button onclick="exportDocx()">📝 DOCX</button>
+</div>
+
+<div id="editor" contenteditable="true" spellcheck="true">
+    <h2>Editor Neutral</h2>
+    <p>Texto aquí…</p>
+</div>
+
+<div id="results" class="results-panel"></div>
+
+<script src="script.js"></script>
+<script src="threebg.js"></script>
+</body>
+</html>
